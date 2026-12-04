@@ -140,7 +140,8 @@
   margin: .85rem .25rem .25rem;
   padding-left: .9rem;
   border-left: 3px solid var(--state);
-  font-size: .8125rem; line-height: 1.55; color: var(--ink-3);
+  font-size: .875rem; line-height: 1.62; color: var(--ink-3);
+  text-wrap: pretty;
 }
 .engage.res .chartbox figcaption b { color: var(--ink-2); font-weight: 650; }
 @supports (grid-template-rows: subgrid) {
@@ -150,6 +151,34 @@
       display: grid; grid-row: span 2; grid-template-rows: subgrid;
     }
   }
+}
+
+/* A figure that stands on its own in a section, outside a chart box, took the
+   wide-figure rule and grew into the gutter, so it sat at 864 px against the
+   736 px of every figure in a box. Hold it to the same measure, centred: one
+   width for every figure on the page.                                      */
+.engage.res .sec > .fig { max-width: 46rem; margin-inline: auto; }
+
+/* ------------------------------------------------------------- EVEN ROWS --
+   28 November 2026. Two or three figures beside each other were each drawn
+   at their own height — a 4:3 plate at 373 px next to a tall chart at 627 —
+   so the short one sat in a column of white reaching down to the caption
+   line the row shares. Every frame in a row is now one height and each
+   picture is contained inside it, which is what the row was for.          */
+@media (min-width: 40rem) {
+  .engage.res .chartbox :is(.charts--2, .charts--3) .fig img {
+    aspect-ratio: auto;
+    width: 100%;
+    height: var(--rowh, clamp(15rem, 22vw, 21rem));
+    object-fit: contain;
+  }
+  /* a small original is never enlarged past the 1.35x of .fig--native below:
+     the box is as wide as that allows and the picture is contained in it */
+  .engage.res .chartbox :is(.charts--2, .charts--3) .fig--native img {
+    width: min(100%, var(--nw, 100%));
+    margin-inline: auto;
+  }
+  .engage.res .chartbox :is(.charts--2, .charts--3) .fig--photo img { object-fit: cover; }
 }
 
 /* =============================================================== TABLES ==== */
@@ -180,36 +209,10 @@
   .engage.res .lightbox, .sitenav-spacer { display: none !important; }
 }
 
-/* ============================================================ LIGHTBOX ===== */
-
-.res .lightbox {
-  display: none;
-  place-items: initial;
-  flex-direction: column;
-  align-items: center; justify-content: center;
-  padding: 3vh 3vw;
-  background: rgb(8 20 15 / .97);
-}
-.res .lightbox.is-open { display: flex; }
-.res .lightbox figure { margin: 0; width: 80vw; display: grid; justify-items: center; }
-.res .lightbox img {
-  max-width: 80vw; max-height: 76vh;
-  width: auto; height: auto;
-  padding: 0;
-  aspect-ratio: auto;
-  object-fit: contain;
-  background: var(--white);
-}
-.res .lightbox figcaption {
-  width: 80vw; max-width: 80vw;
-  margin: var(--sp-4) 0 0;
-  padding-left: 0;
-  border: 0;
-  text-align: left;
-  color: var(--gray-200);
-  font-size: var(--text-sm); line-height: 1.6;
-}
-.res .lightbox figcaption b { color: var(--white); }
+/* ============================================================ LIGHTBOX =====
+   One shared treatment in page.css since 28 November 2026 — a near-opaque
+   backdrop, and the picture with its legend in one centred column. The
+   copy this page carried for a day has gone with it.                     */
 
 /* ======================================================= CONSTRUCT TRACK ===
    17 October 2026. Section 4 is the longest on the page: five modules, two
@@ -304,15 +307,45 @@
    21 October 2026. Several figures in the students' final Results document
    are one caption over a row of plates or gels. The panels share the frame
    and the caption; they keep their own shapes, so a tall plate beside a wide
-   gel is not cropped to agree.                                            */
+   gel is not cropped to agree.
+
+   28 November 2026: the grid squeezed every panel into an equal cell, so a
+   row of five plates read at 239 px each and the last row of a set of five
+   left a hole on the right. The panels are now a strip: one height for all
+   of them, each keeping its own width, wrapping and centred, so the last
+   row sits under the middle of the one above it.                          */
 .engage.res .chartbox .fig--panels .panels {
-  display: grid; gap: .6rem;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  display: flex; flex-wrap: wrap;
+  gap: .6rem;
+  align-items: center; justify-content: center;
+  container-type: inline-size;
 }
 .engage.res .chartbox .fig--panels img {
-  aspect-ratio: auto; height: auto; padding: 0;
+  flex: 0 0 auto;
+  aspect-ratio: auto; padding: 0;
+  width: auto; max-width: 100%;
+  /* --ph is set on the figure: the height, as a share of the strip's own
+     width, at which that set of panels fills the column in even rows. It is
+     worked out from the panels' own shapes, so the rows hold their shape at
+     every window width.                                                   */
+  height: calc(var(--ph, 30) * 1cqw);
+  object-fit: contain;
   border-radius: 10px; background: #fff;
 }
+/* on a phone a strip of six is six postage stamps: two to a row instead,
+   each keeping its own height */
+@media (max-width: 39.99rem) {
+  .engage.res .chartbox .fig--panels img {
+    width: calc(50% - .3rem); height: auto; max-width: calc(50% - .3rem);
+  }
+  .engage.res .chartbox .fig--panels .panels { align-items: center; }
+}
+
+/* a strip of panels is the one figure that reads better across the whole
+   column than inside the 46 rem figure measure; its legend keeps the measure
+   every other legend on the page has, centred under the strip */
+.engage.res .chartbox .charts--1:has(.fig--panels) { max-width: none; }
+.engage.res .chartbox .fig--panels figcaption { max-width: 46rem; margin-inline: auto; }
 
 /* ======================================================= SMALL ORIGINALS ==
    21 October 2026. A dozen charts in the students' document were pasted in
@@ -329,3 +362,6 @@
   margin-inline: auto;
   max-width: min(100%, var(--nw, 100%));
 }
+/* two small originals under one caption are panels first: the auto margins
+   that centre a single picture would give each of them a line of its own */
+.engage.res .chartbox .fig--native.fig--panels img { margin-inline: 0; }

@@ -331,23 +331,28 @@
     const cap = $("figcaption", box);
     let opener = null;
 
-    /* The Engagement strip holds the legend on one flat line (page.css sets
-       white-space: nowrap there). A long legend is stepped down to a floor
-       that is still readable; the two longest on the wiki pass that floor and
-       scroll sideways rather than break onto a second line. Pages that lay
-       the caption out normally are left alone. */
-    const fitCaption = () => {
-      cap.style.fontSize = "";
-      if (getComputedStyle(cap).whiteSpace !== "nowrap") return;
+    /* A legend of a line or two is centred under the picture; past that it is
+       a paragraph and reads from a straight left edge, so page.css is told
+       which one this is. Re-read on resize: the same legend is one line on a
+       desk and five on a phone. (It replaces the Engagement strip's old
+       one-flat-line fit, which shrank the type and then scrolled sideways.) */
+    const setCaptionShape = () => {
+      cap.classList.remove("is-long");
       if (!cap.textContent.trim()) return;
-      let size = parseFloat(getComputedStyle(cap).fontSize);
-      const floor = 11;
-      while (cap.scrollWidth > cap.clientWidth && size > floor) {
-        size -= 0.5;
-        cap.style.fontSize = size + "px";
-      }
-      cap.scrollLeft = 0;
+      const lh = parseFloat(getComputedStyle(cap).lineHeight) || 20;
+      if (cap.scrollHeight > lh * 2.5) cap.classList.add("is-long");
     };
+    /* Milestones and the dry lab notebook step through photographs by writing
+       into this caption themselves, so read its shape again whenever it
+       changes rather than only when the window opens. */
+    if (window.MutationObserver) {
+      let queued = false;
+      new MutationObserver(() => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(() => { queued = false; setCaptionShape(); });
+      }).observe(cap, { childList: true, characterData: true, subtree: true });
+    }
 
     const close = () => {
       box.classList.remove("is-open");
@@ -370,12 +375,19 @@
         if (legend) {
           const num = c.querySelector(".fignum");
           cap.innerHTML = (num ? "<b>" + num.textContent + ".</b> " : "") + legend.innerHTML;
+        } else if (c) {
+          /* a caption written as plain prose keeps its bold figure number, its
+             bold panel letters and its italic species names here too; anything
+             clickable in it belongs to the page, not to this window */
+          const copy = c.cloneNode(true);
+          copy.querySelectorAll("button, input, [data-src]").forEach((n) => n.remove());
+          cap.innerHTML = copy.innerHTML.replace(/¶\s*$/, "");
         } else {
-          cap.textContent = c ? c.textContent.replace(/¶$/, "") : "";
+          cap.textContent = "";
         }
         box.classList.add("is-open");
         document.body.style.overflow = "hidden";
-        fitCaption();
+        setCaptionShape();
         $(".lightbox__close", box).focus();
     };
     /* The name this control answers to is built from the figure's own alt,
@@ -399,7 +411,7 @@
       });
     });
 
-    window.addEventListener("resize", () => { if (box.classList.contains("is-open")) fitCaption(); });
+    window.addEventListener("resize", () => { if (box.classList.contains("is-open")) setCaptionShape(); });
 
     box.addEventListener("click", (e) => { if (e.target === box || e.target.closest(".lightbox__close")) close(); });
     document.addEventListener("keydown", (e) => {

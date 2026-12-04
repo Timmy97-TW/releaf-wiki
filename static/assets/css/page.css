@@ -409,16 +409,59 @@ h2:hover .anchor, h3:hover .anchor, .anchor:focus-visible { opacity: 1; }
   cursor: default;
 }
 
-/* click a figure and it fills the window */
+/* Click a figure and it fills the window.
+
+   28 November 2026, one treatment for every page. The legend used to be a bar
+   pinned to the bottom of the window — 80 or 88vw wide but anchored to the
+   left edge, so it sat off centre under a centred picture and lay over the
+   foot of a tall figure, and four pages carried their own copy of a near
+   enough identical block. The picture and its legend are now one centred
+   column: the legend directly under the picture, centred on it, never on top
+   of it, and wide enough that a short legend stays on one line. A legend past
+   two and a half lines takes `is-long` from page.js and reads from a straight
+   left edge, which a paragraph needs, while the block itself stays centred.
+   The backdrop is near-opaque, which Engineering, Sustainability, Model,
+   Protein Design and Results had each asked for on their own: a pale chart
+   must not show the page through it.                                       */
 .lightbox {
   position: fixed; inset: 0; z-index: 60;
-  display: none; place-items: center;
-  padding: var(--sp-5);
-  background: rgb(10 20 15 / .88);
+  display: none;
+  flex-direction: column;
+  align-items: center; justify-content: safe center;
+  gap: clamp(.9rem, 2.2vh, 1.6rem);
+  padding: 4vh 4vw;
+  overflow-y: auto;
+  background: rgb(8 20 15 / .97);
 }
-.lightbox.is-open { display: grid; }
-.lightbox img { max-width: 100%; max-height: 86vh; border-radius: var(--radius-sm); }
-.lightbox figcaption { margin-top: var(--sp-4); max-width: 60ch; color: var(--gray-200); font-size: var(--text-sm); }
+.lightbox.is-open { display: flex; }
+.lightbox figure {
+  margin: 0 auto;
+  width: auto; max-width: 92vw;
+  display: flex; flex-direction: column; align-items: center;
+  gap: clamp(.85rem, 2vh, 1.5rem);
+}
+.lightbox img {
+  max-width: 92vw; max-height: 66vh;
+  width: auto; height: auto;
+  object-fit: contain;
+  background: var(--white);
+  border-radius: var(--radius-sm);
+}
+.lightbox figcaption {
+  width: auto; max-width: min(104ch, 92vw);
+  max-height: 30vh; overflow-y: auto; overscroll-behavior: contain;
+  margin: 0 auto;
+  padding: 0 !important; /* fulllines.css sets padding-left on every figcaption */
+  border: 0;
+  text-align: center;
+  text-wrap: pretty;
+  color: var(--gray-200);
+  font-size: var(--text-sm); line-height: 1.62;
+}
+.lightbox figcaption.is-long { text-align: left; }
+.lightbox figcaption:empty { display: none; }
+.lightbox figcaption b { color: var(--white); }
+.lightbox figcaption a { color: inherit; text-decoration: underline; }
 .lightbox__close {
   position: absolute; top: var(--sp-4); right: var(--sp-4);
   width: 2.5rem; height: 2.5rem;
@@ -447,34 +490,11 @@ figure:has(img) > figcaption:has(> .figlegend):not(:has(.fignum)) { display: non
 .fignum::after { content: "."; }
 /* keep the number and its legend on one line for as long as the line allows */
 .fignums figure:has(img) > figcaption { text-wrap: pretty; }
-:is(.engage, .ihp) .lightbox { padding-bottom: 0; }
-:is(.engage, .ihp) .lightbox img { max-height: calc(100vh - 10rem); }
-:is(.engage, .ihp) .lightbox figcaption {
-  position: fixed; left: 0; right: 0; bottom: 0;
-  margin: 0; max-width: none; max-height: 30vh; overflow-y: auto;
-  padding: var(--sp-4) var(--sp-5);
-  padding-left: var(--sp-5) !important; /* fulllines.css zeroes it on every figcaption */
-  background: rgb(0 0 0 / .72);
-  color: var(--gray-100, #eee); text-align: left;
-  font-size: var(--text-sm); line-height: 1.55;
-}
-
-/* The seven Engagement pages carry `flatcap`: there the strip is one flat line
-   and a legend never breaks. page.js steps the type down to fit the window,
-   and the two legends that pass that floor scroll sideways instead of wrapping.
-   Every other page using this strip keeps the wrapping version above. */
-.flatcap .lightbox figcaption {
-  max-height: none;
-  white-space: nowrap; overflow-x: auto; overflow-y: hidden;
-  overscroll-behavior-x: contain;
-}
-.flatcap .lightbox figcaption::-webkit-scrollbar { height: 4px; }
-.flatcap .lightbox figcaption::-webkit-scrollbar-thumb {
-  background: rgb(255 255 255 / .28); border-radius: 2px;
-}
-:is(.engage, .ihp) .lightbox figcaption:empty { display: none; }
-:is(.engage, .ihp) .lightbox figcaption b { color: var(--white); }
-:is(.engage, .ihp) .lightbox figcaption a { color: inherit; text-decoration: underline; }
+/* `flatcap` on the seven Engagement pages used to force the legend onto one
+   flat line that page.js shrank to fit the window. The centred column above
+   replaces it on every page; the class is left in the markup and does
+   nothing. A legend that scrolls sideways was never easy to read, and the
+   two longest on the wiki fell off the end of it.                          */
 
 /* =============================================================== CARDS ===== */
 

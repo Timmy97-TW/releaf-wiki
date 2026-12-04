@@ -34,7 +34,7 @@
     return n;
   };
 
-  const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const slug = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
   const initials = (name) =>
     name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
@@ -83,10 +83,17 @@
 
   const metaOf = (m) => [m.grade, m.school].filter(Boolean).join(" · ");
 
-  /* The subteam, and only the subteam. Major and minor used to ride along
-     here; they are a training record rather than an introduction, so the card
-     no longer carries them. */
-  const trackOf = (m) => m.track || "";
+  /* The subteams a person majors in or works in, from roster.js `major` and
+     `subteam`: [["Wet Lab", "Major"], ["Dry Lab", ""], ...]. A major reads
+     "Wet Lab Major"; a subteam without a major reads "Wet Lab". An older row
+     with a bare `track` still reads as that subteam alone. */
+  const studiesOf = (m) => {
+    const out = (m.major || []).map((t) => [t, "Major"])
+      .concat((m.subteam || []).map((t) => [t, ""]));
+    if (!out.length && m.track) out.push([m.track, ""]);
+    return out;
+  };
+  const trackOf = (m) => studiesOf(m).map(([t, k]) => k ? t + " " + k : t).join(" · ");
 
   /* colour maths so member pills read as a quiet wash of the owner colour */
   const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
@@ -272,11 +279,12 @@
 
     /* role first, then the subteam track. The track is deliberately quieter:
        it says what someone trained in, not what they run. */
-    const track = trackOf(m);
-    if (m.role || track) {
+    const studies = studiesOf(m);
+    if (m.role || studies.length) {
       const badges = el("div", "card__badges");
       if (m.role) badges.appendChild(el("span", "card__role card__role--" + kind, m.role));
-      if (track) badges.appendChild(el("span", "card__track card__track--sub", track));
+      studies.forEach(([t, k]) => badges.appendChild(el("span",
+        "card__track card__track--" + (k ? "major" : "sub"), k ? t + " " + k : t)));
       body.appendChild(badges);
     }
 
@@ -442,18 +450,18 @@
 
     const tracks = el("div", "legend__tracks");
     [
-      ["Wet Lab · Major",
+      ["Wet Lab Major",
        "Passed wet lab training and the molecular cloning exam, on paper and at " +
        "the bench. Sixteen lab hours a month in term and forty-eight in the " +
        "intensive weeks, on top of the required session hours. " +
        "Handles wet lab work without supervision."],
-      ["Dry Lab · Major",
+      ["Dry Lab Major",
        "Worked through dry lab training: literature review, research methods, " +
        "data analysis, wiki coding, protein design, math modelling, economic " +
        "analysis, geospatial analysis and scientific writing. Takes a task " +
        "from design through experiment and data analysis to the presented " +
        "result, without supervision."],
-      ["Human Practices · Major",
+      ["Human Practices Major",
        "Worked through outreach writing, education material planning, " +
        "entrepreneurship case studies and event hosting, and can run an event " +
        "start to finish."]
