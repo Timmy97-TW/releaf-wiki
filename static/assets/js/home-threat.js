@@ -763,22 +763,38 @@
   function buildMarks() {
     V.forEach(function (v, i) {
       if (!v.mark) { marks.push(null); return; }
-      var st = stops[i];
       var m = document.createElement("div");
       m.className = "tm-mark";
       m.setAttribute("aria-hidden", "true");
       m.innerHTML = '<svg class="tm-mark__lead" width="1" height="1"><circle class="tm-mark__under" r="9"/>' +
         '<circle class="tm-mark__ring" r="4.5"/><circle class="tm-mark__core" r="1.6"/><path pathLength="1"/></svg>' +
-        '<span class="tm-mark__label"><b></b><span></span></span>';
-      m.querySelector("b").textContent = st.getAttribute("data-mark-name") || "";
-      // the class line; "|" in data-mark-note breaks it
-      var note = m.querySelector(".tm-mark__label > span");
-      (st.getAttribute("data-mark-note") || "").split("|").forEach(function (t, k) {
-        if (k) note.appendChild(document.createElement("br"));
-        note.appendChild(document.createTextNode(t.trim()));
-      });
+        '<span class="tm-mark__label"></span>';
       map.appendChild(m);
       marks.push(m);
+    });
+    fillMarks();
+  }
+  // the callouts' words, in the language being read. Where the page has a
+  // language switch (i18n.js) the words are asked for here, and written
+  // again on its releaf:lang event: the switch keys an element by its text,
+  // so left to itself it rewrites a label that holds a name alone as plain
+  // text and drops the <b> that placeMarks() measures.
+  function inLang(s) {
+    var tr = window.ReleafI18n;
+    return s && tr && tr.t ? tr.t(s) : s;
+  }
+  function fillMarks() {
+    marks.forEach(function (m, i) {
+      if (!m) return;
+      var st = stops[i], lab = m.querySelector(".tm-mark__label");
+      lab.innerHTML = "<b></b><span></span>";
+      lab.firstChild.textContent = inLang(st.getAttribute("data-mark-name") || "");
+      // the class line; "|" in data-mark-note breaks it
+      var note = lab.lastChild;
+      (st.getAttribute("data-mark-note") || "").split("|").forEach(function (t, k) {
+        if (k) note.appendChild(document.createElement("br"));
+        note.appendChild(document.createTextNode(inLang(t.trim())));
+      });
     });
   }
   // place each callout at its own stop: of the sides, angles and reaches
@@ -797,7 +813,7 @@
       var mx = ox + v.mark[0] * s, my = oy + v.mark[1] * s;
       var lab = mk.querySelector(".tm-mark__label");
       lab.style.width = "auto";
-      var lw = lab.offsetWidth, nameH = lab.querySelector("b").offsetHeight, lh = lab.offsetHeight;
+      var lw = lab.offsetWidth, nameH = (lab.querySelector("b") || lab).offsetHeight, lh = lab.offsetHeight;
       var shelf = Math.max(lw + 10, 64), best = null;
       [1, -1].forEach(function (side) {
         [0, -35, 35, -60, 60].forEach(function (deg, order) {
@@ -1086,6 +1102,13 @@
     sized = window.setTimeout(decide, 120);
   });
   if (fits.addEventListener) fits.addEventListener("change", decide);
+  // the reading language changed: the callouts' words, then their places
+  // (a name in another language is another width)
+  document.addEventListener("releaf:lang", function () {
+    if (!marks.length) return;
+    fillMarks();
+    if (live && mp) { placeMarks(); write(read()); }
+  });
   window.addEventListener("beforeprint", function () { printing = true; decide(); });
   window.addEventListener("afterprint", function () { printing = false; decide(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(decide);
