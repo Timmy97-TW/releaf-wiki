@@ -1,0 +1,125 @@
+/* =============================================================================
+   Homepage: the Jamboree results, on the first screen's photograph
+   -----------------------------------------------------------------------------
+   One link to the Jamboree page, with no box: words and iGEM's badges set
+   straight on the photograph. Read in order: the medal and the rank, the three
+   special prizes ("Best ..."), then "Nominated for" and the three nominations,
+   set more quietly. Groups are parted by space alone and carry no names.
+   It lives inside .hero__inner, so it leaves with the first screen (home.js's
+   drift moves it with the claim) and comes in at the end of the hero's intro.
+   Farmer Chen's words used to hold the foot of this screen; they were taken
+   off on 4 Dec so the screen carries the claim, its title and the results only.
+
+   THE PLACE. Diagonal to the claim: the claim top left, the results bottom
+   right, in the foot Farmer Chen's words used to hold.
+
+   Under 1360px the claim comes too near the right edge, so there it is a
+   two-line tag above the claim.
+   ========================================================================== */
+.jbn {
+  --jbn-gold:    #f2c462;
+  --jbn-white:   #ffffff;
+  --jbn-white-2: rgb(255 255 255 / .8);
+  --jbn-grey:    rgb(255 255 255 / .64);   /* the lead-in only */
+  --jbn-shade:   rgb(7 11 9 / .58);       /* the hero's own dark */
+  --jbn-focus:   #2887ff;
+  --jbn-ease:    cubic-bezier(.16, 1, .3, 1);
+  --jbn-col:     28px;                    /* the badge column */
+  --jbn-gap:     10px;
+  --jbn-edge:    clamp(1rem, 1.6vw, 1.75rem);                  /* against the window's edge */
+  --jbn-foot:    clamp(1.75rem, 1rem + 3vh, 3rem);             /* the hero's own foot padding */
+
+  position: absolute; z-index: 1;
+  top: 18px; right: var(--jbn-edge);
+  display: block; text-decoration: none;
+  font-family: var(--font-display, "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+/* the wiki's links turn green under the pointer; this one stays white */
+.jbn, .jbn:hover, .jbn:focus, .jbn:active { color: var(--jbn-white); }
+/* the photograph is darkened a little behind the words, as it is behind the claim */
+.jbn::before {
+  content: ""; position: absolute; inset: -56px calc(-1 * var(--jbn-edge)) -72px -150px; pointer-events: none;   /* to the window's edge, never past it */
+  background: radial-gradient(closest-side at 62% 46%, var(--jbn-shade), transparent);
+}
+
+/* ---- the list ---- */
+.jbn__in {
+  position: relative; display: block;
+  text-shadow: 0 1px 2px var(--jbn-shade);
+  transition: transform .35s var(--jbn-ease);
+}
+.jbn__grp { position: relative; display: grid; row-gap: 8px; }
+.jbn__grp + .jbn__grp { margin-top: 18px; }
+.jbn__it {
+  display: grid; grid-template-columns: auto var(--jbn-col); column-gap: var(--jbn-gap);
+  align-items: center; justify-content: end; text-align: right;
+  font-size: .86rem; font-weight: 600; line-height: 1.2; letter-spacing: -.004em;
+}
+.jbn__it img { display: block; order: 2; justify-self: center; width: 24px; height: 24px; object-fit: contain; }
+.jbn__grp--top { row-gap: 10px; }
+.jbn__grp--top .jbn__it { font-size: 1.14rem; font-weight: 700; letter-spacing: -.012em; }
+.jbn__grp--top .jbn__it:first-child { color: var(--jbn-gold); }
+.jbn__grp--top .jbn__it img { width: 30px; height: 30px; }
+/* iGEM's medal art is a dark bronze: lifted a little on the dark trees */
+.jbn__grp--top .jbn__it:first-child img { filter: brightness(1.22) saturate(1.1); }
+.jbn__grp--nom { row-gap: 6px; }
+.jbn__grp--nom .jbn__it { font-size: .8rem; font-weight: 500; }      /* white, like the prizes; only the lead-in is grey */
+.jbn__grp--nom .jbn__it img { width: 19px; height: 19px; }
+/* the lead-in ends in "for", so it cannot be read as a prize */
+.jbn__lead {
+  display: block; padding-right: calc(var(--jbn-col) + var(--jbn-gap)); margin-bottom: -1px; text-align: right;
+  font-size: .72rem; font-weight: 500; font-style: italic; line-height: 1.2; color: var(--jbn-grey);
+}
+.jbn__brief { display: none; }
+
+.jbn:hover .jbn__in { transform: translateX(-3px); }
+.jbn:focus-visible { outline: none; }
+.jbn:focus-visible .jbn__in { outline: 2px solid var(--jbn-focus); outline-offset: 8px; }
+.jbn:active .jbn__in { opacity: .86; }
+/* while it is pointed at, the Jamboree button takes its gold rim */
+.sitenav__tablink.is-hinted {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .2), inset 0 0 0 1px rgb(245 199 107 / .8),
+    0 1px 2px rgb(0 21 64 / .3), 0 8px 18px -9px rgb(0 21 64 / .6);
+}
+
+/* ---- arrival: the last beat of the hero's intro (home-hero.css), once. With
+   reduced motion the hero sets neither class and the list is simply there.
+   Filled backwards only, so the pointer still moves it afterwards. ---- */
+.hero.is-pre:not(.is-on) .jbn { visibility: hidden; }
+.hero.is-on .jbn__in { animation: jbn-in .9s 1.7s var(--jbn-ease) backwards; }
+.hero.is-on .jbn::before { animation: jbn-fade .9s 1.7s var(--jbn-ease) backwards; }
+.jbn.is-in .jbn__in, .jbn.is-in::before { animation: none; }   /* once only (home-awards.js) */
+@keyframes jbn-in   { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+@keyframes jbn-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (min-width: 1360px) and (min-height: 640px) {
+  .jbn { top: auto; bottom: var(--jbn-foot); }
+  .jbn::before { inset: -72px calc(-1 * var(--jbn-edge)) calc(-1 * var(--jbn-foot)) -150px; }
+}
+
+/* ---- under 1360px the claim comes too near the right edge, and in a very short
+   window the column would crowd the claim: a two-line tag above the claim ---- */
+@media (max-width: 1359px), (max-height: 639px) {
+  .jbn { top: 12px; right: var(--jbn-r, 1.25rem); }
+  .jbn::before { inset: -22px -8px -22px -60px; }
+  .jbn__grp--prize, .jbn__grp--nom { display: none; }
+  .jbn__grp--top { display: flex; align-items: center; row-gap: 0; }
+  .jbn__grp--top .jbn__it {
+    display: flex; align-items: center; gap: 6px; font-size: .84rem; line-height: 1.2; letter-spacing: -.006em; white-space: nowrap;
+  }
+  .jbn__grp--top .jbn__it img { order: 0; width: 18px; height: 18px; }
+  .jbn__grp--top .jbn__it + .jbn__it { margin-left: 14px; }
+  .jbn__brief {
+    display: block; margin-top: 3px; padding-left: 24px; white-space: nowrap;
+    font-size: .72rem; font-weight: 500; line-height: 1.2; color: var(--jbn-white-2);
+  }
+  .jbn:hover .jbn__in { transform: none; }
+  .jbn:focus-visible .jbn__in { outline-offset: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jbn__in { transition: none; }
+  .jbn:hover .jbn__in { transform: none; }
+}
+@media print { .jbn { display: none; } }

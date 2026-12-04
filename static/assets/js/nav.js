@@ -114,6 +114,20 @@
     const drawer = root.querySelector(".sitenav__drawer");
 
     NAV.forEach((tab) => {
+      /* A tab with `link` has no panel: it is one page, reached in one click
+         (Jamboree). Desktop gets an <a> styled as a tab, mobile a plain row. */
+      if (tab.link) {
+        const a = el("a", "sitenav__tablink" + (tab.id === currentTab ? " is-section" : ""));
+        a.href = href(tab.link);
+        a.dataset.tab = tab.id;
+        if (tab.id === currentTab) a.setAttribute("aria-current", "page");
+        a.appendChild(el("span", null, tab.name));
+        tabs.appendChild(a);
+        const m = el("a", "sitenav__grouplink" + (tab.id === currentTab ? " is-section" : ""), tab.name);
+        m.href = href(tab.link);
+        drawer.appendChild(m);
+        return;
+      }
       /* ---- desktop tab button ---- */
       const btn = el("button", "sitenav__tab");
       btn.type = "button";

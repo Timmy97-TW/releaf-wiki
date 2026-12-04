@@ -113,6 +113,13 @@ const NAV = [
       { title: "Moments",     slug: "moments",       icon: "moments",
         caption: "The fun behind the science" }
     ]
+  },
+  {
+    /* No panel: one page, one click. Coloured in the 2026 Jamboree blue in nav.css. */
+    id: "jamboree",
+    name: "Jamboree",
+    link: { slug: "jamboree" },
+    pages: []
   }
 ];
 
