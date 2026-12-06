@@ -56,9 +56,9 @@ const LABELS = {
   "Entrepreneurship":     "#a85a8a",
   "GIS":                  "#6f66b3",
   "Hardware":             "#a5673c",
-  "Lab":                  "#3b2f8f",
-  "Cloning Master":       "#3b2f8f",
-  "Plant Master":         "#3b2f8f",
+  "Lab":                  "#4d7c0f",
+  "Cloning Master":       "#4d7c0f",
+  "Plant Master":         "#4d7c0f",
   "Lab Notebook":         "#8a7f6b",
   "Model":                "#4a6fa5",
   "Outreach":             "#e0703f",
@@ -73,7 +73,7 @@ const LABELS = {
    two-tone fill instead of a flat colour where a page draws it filled, as the
    legend does. Cloning Master and Plant Master are the Lab owners who also
    own cloning or the plant work, so they wear the Lab colour too. */
-const LAB_FILL = "linear-gradient(135deg,#5346c0 0%,#2a2168 100%)";
+const LAB_FILL = "linear-gradient(135deg,#65a30d 0%,#3f6212 100%)";
 const LABEL_GRADIENTS = {
   "Lab":            LAB_FILL,
   "Cloning Master": LAB_FILL,
@@ -94,7 +94,7 @@ const SECTIONS = [
         photo: "https://static.igem.wiki/teams/6072/wiki/members/portraits/abigail-lin.webp", workPhoto: "https://static.igem.wiki/teams/6072/wiki/members/work/abigail-lin-work.webp", goofyPhoto: "https://static.igem.wiki/teams/6072/wiki/members/goofy/abigail-lin-goofy.webp",
         grade: "Freshman", school: "KCIS", major: ["Wet Lab"], subteam: [],
         bio: "Hiii I'm Abigail! I love solving mystery novels, and to me, the plant world is the ultimate unsolved case. Outside of biology, I enjoy painting, diving, and scouting.\n\nAt the beginning of the year, I came with basic biology knowledge, a very ambitious heart, and a wild project idea. Now, after months of plant experiments, failed protocols, contamination, and countless trips to the lab straight after school, I can navigate the bench much more confidently. During the summer alone, I spent over 100 hours each month in lab, often sacrificing \"fun\" time but allowing me to perform cloning without constantly staring at my notebook for every step, troubleshooting experiments, and even planning test trials independently.\n\nI originally came up with our project sitting in front of a cold computer, researching the struggles of farmers facing an increasingly unpredictable climate. Field visits, small scale farmers' interviews, and public forums made those struggles real to me. I saw not only the interactions between technology and humans, but nature's and human's cooperation; to see the struggles, adaptations, and losses happening in front of my eyes made me strengthen my determination to develop our project.\n\nAttending the International Symposium of Living Systems was especially memorable to me because presenting our work alongside passionate scientists made me feel that I had stepped into the larger scientific community, sharing the love for science together. Throughout this journey, I designed our topic, logo, and visuals, but I think we finally discovered what our project represents; “releaf\": not only relieving the stress of plants, but also the stress carried by the people who grow our food.",
-        own: ["Art", "Lab", "Plant Master"], mem: ["Video", "Outreach", "Wiki", "Hardware", "Education", "Lab Notebook"]
+        own: ["Art", "Lab", "Plant Master"], mem: ["Video", "Outreach", "Wiki", "Education", "Lab Notebook"]
       },
       {
         name: "Anton Lin", role: "Project Lead", roleFull: "Project Lead · Dry Lab Lead",
@@ -115,7 +115,7 @@ const SECTIONS = [
         photo: "https://static.igem.wiki/teams/6072/wiki/members/portraits/jacquelyn-inocencio.webp", workPhoto: "https://static.igem.wiki/teams/6072/wiki/members/work/jacquelyn-inocencio-work.webp", goofyPhoto: "https://static.igem.wiki/teams/6072/wiki/members/goofy/jacquelyn-inocencio-goofy.webp",
         grade: "Junior", school: "TAS", major: ["Dry Lab"], subteam: [],
         bio: "Hi, I'm Jacquelyn! I joined iGEM expecting a lot of lab work, PCR, cloning: the kind of science I was already used to. Instead, this project took me far outside the lab. I found myself kneeling in a farmer's field, talking with researchers at factories, speaking with professors, and hearing perspectives I never would have encountered if I had stayed inside the lab. I'm so grateful to have worked with so many people, especially my teammates, to build ReLEAF together.",
-        own: ["Video", "Outreach", "Wiki"], mem: ["Art", "Hardware", "Education"]
+        own: ["Video", "Outreach", "Wiki"], mem: ["Art", "Education"]
       },
       {
         name: "Sophie Chen", role: "Project Lead", roleFull: "Project Lead · Wet Lab Lead",
@@ -140,14 +140,14 @@ const SECTIONS = [
         photo: "https://static.igem.wiki/teams/6072/wiki/members/portraits/abby-kao.webp", workPhoto: "https://static.igem.wiki/teams/6072/wiki/members/work/abby-kao-work.webp", goofyPhoto: "https://static.igem.wiki/teams/6072/wiki/members/goofy/abby-kao-goofy.webp",
         grade: "Freshman", school: "KCIS", major: ["Wet Lab"], subteam: [],
         bio: "Hii, I'm Abby Kao! My main interests are ballet and public speaking, yet it was my interest in biology that led me to join iGEM. Through the hundreds of hours I have spent with these (initial) strangers in the lab, I realized that through one year of locked in dedication, we could really achieve something big.\n\nOverall, I played a role in conducting the cross-team aspect of our team, and, looking at the map of our project, I understand everything that plays a role leading to our success. Whether it is video editing, testing our protectant of arabidopsis, educating elementary school students and the general public, interviewing farmers, doing golden gate assembly, or designing merch, nothing goes unnoticed, and honestly? It's the best feeling ever knowing almost 100 people are working towards the same goal.\n\nEven though it looks like summer 2026 wasted, it was a summer full of the best experiences, spending it with the best people as well as learning from and laughing at our mistakes. While our arabidopsis grew, we grew with hope and anticipation, not for what contamination would appear next, but for next time we could test another protectant on our plants and the next time we get to share our project with the outside world.",
-        own: ["Art", "Lab", "Plant Master"], mem: ["Video", "Outreach", "Hardware", "Education", "Entrepreneurship", "Lab Notebook"]
+        own: ["Art", "Lab", "Plant Master"], mem: ["Video", "Outreach", "Education", "Entrepreneurship", "Lab Notebook"]
       },
       {
         name: "Abby Tsai", role: "Wet Lab Lead",
         photo: "https://static.igem.wiki/teams/6072/wiki/members/portraits/abby-tsai.webp", workPhoto: "https://static.igem.wiki/teams/6072/wiki/members/work/abby-tsai-work.webp", goofyPhoto: "https://static.igem.wiki/teams/6072/wiki/members/goofy/abby-tsai-goofy.webp",
         grade: "Freshman", school: "KCIS", major: ["Wet Lab"], subteam: [],
         bio: "Hey I’m Abby Tsai! At first, I joined iGEM because I was intrigued by synthetic biology, wondering how far ONE year would actually bring us to. Now, looking back, it has been a wild journey. I stepped into the room full of strangers, not knowing in the year ahead, with this team, we’ll create so much memories while grinding and pouring our heart out into this project. In this team, I play roles in wetlab and plant modeling.\n\nThroughout the project I spent more than 300 hours in lab, and it has always been fascinating to operate on such tiny amount of reagents but able to produce for example, our optogenetic circuit. The results did not come from one day but months of failing and rebuilding. I'm proud to say I know how to do so many molecular cloning techniques now, where golden gate assembly or colony PCR being my favorite experiments. And why I say this whole year is a wild journey, I also grew teeny tiny arabidopsis, and treat them almost as if they’re my babies. This is also when I learned the art of patience as a farmers’ perspective: a little tilt, a little touch, a little movement all impacts their growth (or the mold just grows naughtily all over the agar plate). But that's fine, we became more careful and professional.\n\nSince each iGEM team is a heart merged by wetlab, drylab, and hp, I have been given the opportunity to pitch and present ideas to professors, to farmers, and even an iGEM co-founder; doing cross team bonding and side quests like designing clickers; but most importantly, to work with people with dynamic perspectives and backgrounds. The laughters shared will always be the highlight of my iGEM journey!",
-        own: ["Art", "Lab", "Plant Master"], mem: ["Video", "Outreach", "Hardware", "Education", "Lab Notebook"]
+        own: ["Art", "Lab", "Plant Master"], mem: ["Video", "Outreach", "Education", "Lab Notebook"]
       },
       {
         name: "Alex Li", role: "Wet Lab Lead",
@@ -234,7 +234,7 @@ const SECTIONS = [
         photo: "https://static.igem.wiki/teams/6072/wiki/members/portraits/audrey-chu.webp", workPhoto: "https://static.igem.wiki/teams/6072/wiki/members/work/audrey-chu-work-1021-team.webp", goofyPhoto: "https://static.igem.wiki/teams/6072/wiki/members/goofy/audrey-chu-goofy-1021-team.webp",
         grade: "Sophomore", school: "IBSH", major: ["Dry Lab"], subteam: [],
         bio: "Hey, I'm Audrey Chu! My fascination with biology was the main reason I initially joined iGEM. Over this past year, however, I've read papers on protein mutations, designed hydroponic systems, managed and coded the wiki, and learned so much more. Moreover, reaching out to agricultural professionals and Taiwanese farmers shifted the way I looked at ReLEAF, from a simple plant project to a solution that could truly impact real people. Looking back now, my interest in biology is still strong as ever, but I also developed a passion for working with a team to make a vision come to life, to see so many different components come together into one big project. I'm looking forward to sharing what we did this year at the Jamboree in Paris, and no matter the outcome, I'm super grateful to have had this experience.",
-        own: [], mem: ["Data Physicalization"]
+        own: [], mem: ["Wiki", "Data Physicalization"]
       },
       {
         name: "Audrey Hsieh",
@@ -297,7 +297,7 @@ const SECTIONS = [
         photo: "https://static.igem.wiki/teams/6072/wiki/members/portraits/sara-chen.webp", workPhoto: "https://static.igem.wiki/teams/6072/wiki/members/work/sara-chen-work.webp", goofyPhoto: "https://static.igem.wiki/teams/6072/wiki/members/goofy/sara-chen-goofy.webp",
         grade: "Sophomore", school: "WEGO", major: ["Dry Lab"], subteam: [],
         bio: "Hi everyone, I am Sara. I initially joined iGEM to look for my passion in synthetic Biology. The experience of transferring from wet lab to dry lab changes me a lot. Although transferring between groups is not common, I manage to find the similarities between these two labs. Even though I have a pretty rough time to catch up in dry lab, I think making decisions from two different perspectives of conducting experiment and prediction helps a lot. For example, I was in charge in plants when I was in wet lab. The experience of taking care of plants allows me to look for research for modules that correlated more to the conditions in lab. Overall, I realized the importance of communication and collaboration between labs to win or achieve our goals together.",
-        own: [], mem: ["Lab", "Outreach", "Hardware", "Peptide Design", "Lab Notebook"]
+        own: [], mem: ["Lab", "Outreach", "Peptide Design", "Lab Notebook"]
       },
       {
         name: "Sarah Chou",
