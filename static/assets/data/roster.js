@@ -56,6 +56,8 @@ const LABELS = {
   "Entrepreneurship":     "#a85a8a",
   "GIS":                  "#6f66b3",
   "Hardware":             "#a5673c",
+  "CAD Master":           "#a5673c",
+  "Mechatronics Master":  "#a5673c",
   "Lab":                  "#4d7c0f",
   "Cloning Master":       "#4d7c0f",
   "Plant Master":         "#4d7c0f",
@@ -72,7 +74,9 @@ const LABELS = {
 /* Lab is the most demanding job on the board, so its pill carries a
    two-tone fill instead of a flat colour where a page draws it filled, as the
    legend does. Cloning Master and Plant Master are the Lab owners who also
-   own cloning or the plant work, so they wear the Lab colour too. */
+   own cloning or the plant work, so they wear the Lab colour too. CAD Master
+   and Mechatronics Master are the same idea for Hardware: Hardware owners who
+   also own the CAD or the mechatronics, in the Hardware colour. */
 const LAB_FILL = "linear-gradient(135deg,#65a30d 0%,#3f6212 100%)";
 const LABEL_GRADIENTS = {
   "Lab":            LAB_FILL,
@@ -101,7 +105,7 @@ const SECTIONS = [
         photo: "https://static.igem.wiki/teams/6072/wiki/members/portraits/anton-lin.webp", workPhoto: "https://static.igem.wiki/teams/6072/wiki/members/work/anton-lin-work.webp", goofyPhoto: "https://static.igem.wiki/teams/6072/wiki/members/goofy/anton-lin-goofy.webp",
         grade: "Freshman", school: "TAS", major: ["Dry Lab"], subteam: [],
         bio: "Hi, I'm Anton. My background is in engineering and robotics, and I joined iGEM to see how those skills could carry over to synthetic biology and the problems it's trying to solve. This year, I designed and built an in-line photometer that tracked the optical density of our live B. subtilis cultures, along with an LED light plate for optogenetics assays. Through it all, I learned biology I had never studied before and spoke with professors and farmers about where our work could fit beyond the lab. I came in as an engineer and left with a much broader view of what it takes to build something meaningful. More than anything, I hope what we created doesn't stop here and finds its way to people who can put it to use. Outside of iGEM, I enjoy golf, traveling, and music.",
-        own: ["Outreach", "Wiki", "Hardware"], mem: ["Video", "Lab", "Education", "Entrepreneurship"]
+        own: ["Outreach", "Wiki", "Hardware", "CAD Master"], mem: ["Video", "Lab", "Education", "Entrepreneurship"]
       },
       {
         name: "Chloe Wu", role: "Project Lead", roleFull: "Project Lead · Wet Lab Lead",
@@ -168,14 +172,14 @@ const SECTIONS = [
         photo: "https://static.igem.wiki/teams/6072/wiki/members/portraits/felix-yu.webp", workPhoto: "https://static.igem.wiki/teams/6072/wiki/members/work/felix-yu-work.webp", goofyPhoto: "https://static.igem.wiki/teams/6072/wiki/members/goofy/felix-yu-goofy.webp",
         grade: "Sophomore", school: "IBSH", major: ["Dry Lab"], subteam: [],
         bio: "Hey, I'm Felix. I'm interested in biochemistry and engineering, but overall, I just like the satisfaction of seeing systems work. In the team, I specialize in protein design and software, while occasionally helping out with the hardware. A challenge in this pipeline is understanding the methodology of complex systems. As you try different docking tools and modeling approaches, you may realize after hours of work, on paper, it was all for nothing, and the process needed to be scrapped and re-done. However, each failure taught me to question my past assumptions, helping me approach the problem from a new perspective. Looking back, the team is also a system where things may break down in seemingly insignificant, unexpected places. With one part of the project greatly impacting another, over time, I’ve experienced the hardships of connecting pipelines, data, and people together. But I know we can work together and finish the job. I also have a fat dog and cat.",
-        own: ["Peptide Design"], mem: ["Outreach", "Data Physicalization"]
+        own: ["Peptide Design"], mem: ["Outreach", "Hardware", "Data Physicalization"]
       },
       {
         name: "Joshua Hong", role: "Wet Lab Lead",
         photo: "https://static.igem.wiki/teams/6072/wiki/members/portraits/joshua-hong.webp", workPhoto: "https://static.igem.wiki/teams/6072/wiki/members/work/joshua-hong-work.webp", goofyPhoto: "https://static.igem.wiki/teams/6072/wiki/members/goofy/joshua-hong-goofy.webp",
         grade: "Freshman", school: "WEGO", major: ["Wet Lab", "Dry Lab"], subteam: [],
         bio: "Hi, I'm Joshua. I love biology, firmware, and outdoor activities. When I first joined iGEM, I was excited about the possibility of doing experiments to create something impactful. However, I forgot that behind the achievements is sacrifice. These include repeating the same experiment countless times until cloning succeeds, or countless hours in labs or on computers. Throughout the year, I learned that patience and commitment are the cornerstones of research, and that really caring about and owning your tasks is what makes things work. Though I’m a wet lab member, most of my contribution lies in hardware. Prior to this experience, I never thought tech and bio could go hand in hand. It opened my eyes to new possibilities, since I now know I can combine my two interests. I really cherish this year and all the opportunities it provided. I learned a lot and found out more about myself. It is truly a surreal experience.",
-        own: ["Hardware"], mem: ["Lab"]
+        own: ["Hardware", "Mechatronics Master"], mem: ["Lab"]
       },
       {
         name: "Naomi Lin", role: "Cross-Team Lead",
