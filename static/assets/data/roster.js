@@ -59,7 +59,7 @@ const LABELS = {
   "CAD Master":           "#a5673c",
   "Mechatronics Master":  "#a5673c",
   "Lab":                  "#4d7c0f",
-  "Cloning Master":       "#4d7c0f",
+  "Cloning Master":       "#1d4ed8",
   "Plant Master":         "#4d7c0f",
   "Lab Notebook":         "#8a7f6b",
   "Model":                "#4a6fa5",
@@ -73,15 +73,20 @@ const LABELS = {
 
 /* Lab is the most demanding job on the board, so its pill carries a
    two-tone fill instead of a flat colour where a page draws it filled, as the
-   legend does. Cloning Master and Plant Master are the Lab owners who also
-   own cloning or the plant work, so they wear the Lab colour too. CAD Master
-   and Mechatronics Master are the same idea for Hardware: Hardware owners who
-   also own the CAD or the mechatronics, in the Hardware colour. */
-const LAB_FILL = "linear-gradient(135deg,#65a30d 0%,#3f6212 100%)";
+   legend does. The masters are owners who also own one part of a task and
+   carry a two-tone fill too. Plant Master wears the Lab green; Cloning Master
+   has its own cobalt, a hue no other task uses. CAD Master and Mechatronics
+   Master are the Hardware masters, in a two-tone Hardware brown; Hardware
+   itself stays flat. */
+const LAB_FILL      = "linear-gradient(135deg,#65a30d 0%,#3f6212 100%)";
+const CLONING_FILL  = "linear-gradient(135deg,#3b6cf0 0%,#1e3a8a 100%)";
+const HARDWARE_FILL = "linear-gradient(135deg,#c4844f 0%,#7a4522 100%)";
 const LABEL_GRADIENTS = {
-  "Lab":            LAB_FILL,
-  "Cloning Master": LAB_FILL,
-  "Plant Master":   LAB_FILL
+  "Lab":                 LAB_FILL,
+  "Cloning Master":      CLONING_FILL,
+  "Plant Master":        LAB_FILL,
+  "CAD Master":          HARDWARE_FILL,
+  "Mechatronics Master": HARDWARE_FILL
 };
 
 /* ---------- Sections, in display order ---------------------------------- */
