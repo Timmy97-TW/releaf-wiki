@@ -93,6 +93,12 @@ const LABEL_GRADIENTS = {
   "Interview Master":    OUTREACH_FILL
 };
 
+/* A master can carry its colour onto its parent task: whoever holds the master
+   label draws the parent pill in the master's colour. Cloning Masters (Chloe
+   Wu, Sophie Chen) wear cobalt on their Lab pill too; other Lab owners keep
+   the Lab green. */
+const MASTER_COLOURS_PARENT = { "Cloning Master": "Lab" };
+
 /* ---------- Sections, in display order ---------------------------------- */
 const SECTIONS = [
   {

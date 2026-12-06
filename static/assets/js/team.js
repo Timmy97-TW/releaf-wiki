@@ -116,6 +116,17 @@
   };
   const WASH = 0.16;
   const colorOf = (task) => LABELS[task] || "#737373";
+  const gradOf = (task) => (typeof LABEL_GRADIENTS !== "undefined" && LABEL_GRADIENTS[task]) || null;
+
+  /* The task whose colours a person's pill for `task` wears: the task itself,
+     unless the person holds a master label that recolours it
+     (MASTER_COLOURS_PARENT in roster.js). */
+  const paintOf = (m, task) => {
+    const map = (typeof MASTER_COLOURS_PARENT !== "undefined") ? MASTER_COLOURS_PARENT : {};
+    const held = tasksOf(m);
+    const master = Object.keys(map).find((k) => map[k] === task && held.indexOf(k) > -1);
+    return master || task;
+  };
 
   /* one glyph per section, as an SVG mask so it inherits the link colour */
   const ICONS = {
@@ -160,7 +171,7 @@
   const LEAF_FALLBACK = ["#23684a", "#4f9c6f", "#9ec9b0"];
 
   const paletteOf = (m) => {
-    const c = tasksOf(m).map((t) => LABELS[t]).filter(Boolean);
+    const c = tasksOf(m).map((t) => LABELS[paintOf(m, t)]).filter(Boolean);
     return c.length ? c : LEAF_FALLBACK;
   };
 
@@ -215,13 +226,14 @@
          everybody else on the task gets the same hue washed back to a tint, so
          a card full of pills still reads as one person rather than a
          scoreboard. */
-      const color = colorOf(task);
+      const paint = paintOf(m, task);
+      const color = colorOf(paint);
       const own = ownsTask(m, task);
       const item = el("li");
       const pill = el(asButtons ? "button" : "span", "tag " + (own ? "tag--own" : "tag--mem"));
       if (own) {
         pill.style.backgroundColor = color;
-        const grad = (typeof LABEL_GRADIENTS !== "undefined") && LABEL_GRADIENTS[task];
+        const grad = gradOf(paint);
         if (grad) pill.style.backgroundImage = grad;
         pill.appendChild(el("i", "tag__dot"));
         pill.appendChild(document.createTextNode(task));
