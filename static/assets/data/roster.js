@@ -64,6 +64,7 @@ const LABELS = {
   "Lab Notebook":         "#8a7f6b",
   "Model":                "#4a6fa5",
   "Outreach":             "#e0703f",
+  "Interview Master":     "#e0703f",
   "Peptide Design":       "#3f9d86",
   "Photography":          "#6e5b73",
   "Regulations":          "#46536b",
@@ -77,16 +78,19 @@ const LABELS = {
    carry a two-tone fill too. Plant Master wears the Lab green; Cloning Master
    has its own cobalt, a hue no other task uses. CAD Master and Mechatronics
    Master are the Hardware masters, in a two-tone Hardware brown; Hardware
-   itself stays flat. */
+   itself stays flat. Interview Master is the Outreach master, in a two-tone
+   Outreach orange. */
 const LAB_FILL      = "linear-gradient(135deg,#65a30d 0%,#3f6212 100%)";
 const CLONING_FILL  = "linear-gradient(135deg,#3b6cf0 0%,#1e3a8a 100%)";
 const HARDWARE_FILL = "linear-gradient(135deg,#c4844f 0%,#7a4522 100%)";
+const OUTREACH_FILL = "linear-gradient(135deg,#f08f5f 0%,#b04a1c 100%)";
 const LABEL_GRADIENTS = {
   "Lab":                 LAB_FILL,
   "Cloning Master":      CLONING_FILL,
   "Plant Master":        LAB_FILL,
   "CAD Master":          HARDWARE_FILL,
-  "Mechatronics Master": HARDWARE_FILL
+  "Mechatronics Master": HARDWARE_FILL,
+  "Interview Master":    OUTREACH_FILL
 };
 
 /* ---------- Sections, in display order ---------------------------------- */
@@ -124,7 +128,7 @@ const SECTIONS = [
         photo: "https://static.igem.wiki/teams/6072/wiki/members/portraits/jacquelyn-inocencio.webp", workPhoto: "https://static.igem.wiki/teams/6072/wiki/members/work/jacquelyn-inocencio-work.webp", goofyPhoto: "https://static.igem.wiki/teams/6072/wiki/members/goofy/jacquelyn-inocencio-goofy.webp",
         grade: "Junior", school: "TAS", major: ["Dry Lab"], subteam: [],
         bio: "Hi, I'm Jacquelyn! I joined iGEM expecting a lot of lab work, PCR, cloning: the kind of science I was already used to. Instead, this project took me far outside the lab. I found myself kneeling in a farmer's field, talking with researchers at factories, speaking with professors, and hearing perspectives I never would have encountered if I had stayed inside the lab. I'm so grateful to have worked with so many people, especially my teammates, to build ReLEAF together.",
-        own: ["Video", "Outreach", "Wiki"], mem: ["Art", "Education"]
+        own: ["Video", "Outreach", "Interview Master", "Wiki"], mem: ["Art", "Education"]
       },
       {
         name: "Sophie Chen", role: "Project Lead", roleFull: "Project Lead · Wet Lab Lead",
