@@ -54,13 +54,13 @@ const LABELS = {
   "Data Physicalization": "#2f8fb3",
   "Education":            "#d9a32e",
   "Entrepreneurship":     "#a85a8a",
-  "GIS":                  "#6f66b3",
+  "GIS":                  "#4d7c0f",
   "Hardware":             "#a5673c",
   "CAD Master":           "#a5673c",
   "Mechatronics Master":  "#a5673c",
-  "Lab":                  "#4d7c0f",
+  "Lab":                  "#3b2f8f",
   "Cloning Master":       "#1d4ed8",
-  "Plant Master":         "#4d7c0f",
+  "Plant Master":         "#3b2f8f",
   "Lab Notebook":         "#8a7f6b",
   "Model":                "#4a6fa5",
   "Outreach":             "#e0703f",
@@ -68,19 +68,19 @@ const LABELS = {
   "Peptide Design":       "#3f9d86",
   "Photography":          "#6e5b73",
   "Regulations":          "#46536b",
-  "Video":                "#8b5bb0",
+  "Video":                "#c62f2f",
   "Wiki":                 "#78909c"
 };
 
 /* Lab is the most demanding job on the board, so its pill carries a
    two-tone fill instead of a flat colour where a page draws it filled, as the
    legend does. The masters are owners who also own one part of a task and
-   carry a two-tone fill too. Plant Master wears the Lab green; Cloning Master
-   has its own cobalt, a hue no other task uses. CAD Master and Mechatronics
+   carry a two-tone fill too. Plant Master wears the Lab purple; Cloning Master
+   has its own cobalt. CAD Master and Mechatronics
    Master are the Hardware masters, in a two-tone Hardware brown; Hardware
    itself stays flat. Interview Master is the Outreach master, in a two-tone
    Outreach orange. */
-const LAB_FILL      = "linear-gradient(135deg,#65a30d 0%,#3f6212 100%)";
+const LAB_FILL      = "linear-gradient(135deg,#5346c0 0%,#2a2168 100%)";
 const CLONING_FILL  = "linear-gradient(135deg,#3b6cf0 0%,#1e3a8a 100%)";
 const HARDWARE_FILL = "linear-gradient(135deg,#c4844f 0%,#7a4522 100%)";
 const OUTREACH_FILL = "linear-gradient(135deg,#f08f5f 0%,#b04a1c 100%)";
@@ -96,7 +96,8 @@ const LABEL_GRADIENTS = {
 /* A master can carry its colour onto its parent task: whoever holds the master
    label draws the parent pill in the master's colour. Cloning Masters (Chloe
    Wu, Sophie Chen) wear cobalt on their Lab pill too; other Lab owners keep
-   the Lab green. */
+   the Lab purple. Lab is the only purple on the board: GIS is green and Video
+   red, so nothing else reads as Lab. */
 const MASTER_COLOURS_PARENT = { "Cloning Master": "Lab" };
 
 /* ---------- Sections, in display order ---------------------------------- */

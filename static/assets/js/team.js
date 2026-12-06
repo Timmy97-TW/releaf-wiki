@@ -70,8 +70,11 @@
      20 October: `own` is the task owner, `mem` is everybody else who worked on
      it, and a plain `tasks: [...]` from an older roster still reads as a list
      of member tasks. The legend says what the two mean. */
+  /* Owned tasks keep the order roster.js gives them (a master sits right
+     after its parent task); member tasks are listed alphabetically. */
   const tasksOf = (m) => {
-    const all = (m.own || []).concat(m.mem || [], m.tasks || []);
+    const mem = (m.mem || []).concat(m.tasks || []).slice().sort((a, b) => a.localeCompare(b));
+    const all = (m.own || []).concat(mem);
     return all.filter((t, i) => all.indexOf(t) === i);
   };
   const ownsTask = (m, task) => (m.own || []).indexOf(task) > -1;
