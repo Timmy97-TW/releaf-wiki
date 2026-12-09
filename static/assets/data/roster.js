@@ -34,6 +34,13 @@
    wide screen, instead of the roster's four; the Project Leads are five
    across, margin to margin.
 
+   A group's `style: "tile"` draws its people as smaller tiles: a square
+   portrait, the name, the tasks and the bio, and a profile like any card. A
+   tile has no frame. `badge: "outline"` on a person draws the role badge as
+   an outline instead of filled. A group's `id` gives its grid an address, and
+   a section's `jumpTo` sends the section's shortcut in the bar there instead
+   of to the section title.
+
    A section's `note` renders under its title; `noteAI: true` marks a note
    the students did not write. Like bioAI it is a record only: every word on
    this page is shown in black.
@@ -347,6 +354,7 @@ const SECTIONS = [
   {
     id: "advisors",
     title: "Student Advisors",
+    jumpTo: "advisors-more",
     noteAI: true,
     note: "Each student advisor turned a year of experience into something the team did not have: an education site that strings our teaching work together across the years, the logistics and software behind advanced peptide design, a firmer structure for our videos, a photography initiative that puts plant stress in front of a global audience, and lab technique passed down bench to bench.",
     groups: [
@@ -357,13 +365,6 @@ const SECTIONS = [
         grade: "", school: "", major: [], subteam: [],
         bio: "",
         own: [], mem: ["Peptide Design"]
-      },
-      {
-        name: "Caden Wu", role: "Student Advisor", hidden: true,
-        photo: "https://static.igem.wiki/teams/6072/wiki/members/portraits/caden-wu.webp", workPhoto: "", goofyPhoto: "https://static.igem.wiki/teams/6072/wiki/members/goofy/caden-wu-goofy.webp", solo: true,
-        grade: "Junior", school: "TAS", major: [], subteam: [],
-        bio: "Hi, I'm Caden, and I'm an advisor for GEMS Taiwan. Following a great year as a drylab member from the 2025 team, I decided to return as an advisor to support the team any way possible by sharing my knowledge and experience.",
-        own: [], mem: ["Education"]
       },
       {
         name: "Dylan Huang", role: "Student Advisor",
@@ -387,32 +388,11 @@ const SECTIONS = [
         own: [], mem: ["Video", "Outreach", "Photography"]
       },
       {
-        name: "Ian Cheng", role: "Student Advisor", hidden: true,
-        photo: "https://static.igem.wiki/teams/6072/wiki/members/portraits/ian-cheng.webp", workPhoto: "https://static.igem.wiki/teams/6072/wiki/members/work/ian-cheng-work.webp", goofyPhoto: "https://static.igem.wiki/teams/6072/wiki/members/goofy/ian-cheng-goofy.webp",
-        grade: "Sophomore", school: "TAS", major: [], subteam: [],
-        bio: "Hi! I'm Ian, and I'm an advisor this year. I'm passionate about ecology and zoology, and I bring that same passion to synthetic biology as well. I hope to support the team through my wet lab knowledge, as well as my artistic ability.",
-        own: [], mem: ["Education"]
-      },
-      {
-        name: "Katherine Chen", role: "Student Advisor", hidden: true,
-        photo: "https://static.igem.wiki/teams/6072/wiki/members/portraits/katherine-chen.webp", workPhoto: "", goofyPhoto: "https://static.igem.wiki/teams/6072/wiki/members/goofy/katherine-chen-goofy.webp", solo: true,
-        grade: "", school: "", major: [], subteam: [],
-        bio: "",
-        own: [], mem: ["Education", "Photography"]
-      },
-      {
         name: "Neo Su", role: "Student Advisor",
         photo: "https://static.igem.wiki/teams/6072/wiki/members/portraits/neo-su.webp", workPhoto: "https://static.igem.wiki/teams/6072/wiki/members/work/neo-su-work.webp", goofyPhoto: "https://static.igem.wiki/teams/6072/wiki/members/goofy/neo-su-goofy.webp",
         grade: "Sophomore", school: "TAS", major: [], subteam: [],
         bio: "Hi, I'm Neo! I was the project lead and dry-lab lead for GEMS Taiwan 2025, and my passion for engineering and synthetic biology brought me back for another round, this time as an advisor. This year I've been helping guide the project while working alongside the students, figuring things out with them when something doesn't work and sharing what I can from last year. I look forward to supporting the team and making this year's project a meaningful one.",
         own: [], mem: ["Wiki", "Hardware", "Education"]
-      },
-      {
-        name: "Oscar Huang", role: "Student Advisor", hidden: true,
-        photo: "https://static.igem.wiki/teams/6072/wiki/members/portraits/oscar-huang.webp", workPhoto: "", goofyPhoto: "https://static.igem.wiki/teams/6072/wiki/members/goofy/caden-wu-goofy.webp", solo: true,
-        grade: "Sophomore", school: "TAS", major: [], subteam: [],
-        bio: "Hi I am Oscar a Sophomore at TAS and a current advisor for GEMS Taiwan. I was a former drylab member for the 2025 team, and I hope to bring meaningful impact to the team from what I have learned last year. I also hope to continue looking forward to the learning opportunities that iGEM has to offer, whether that's teamwork or technical skills.",
-        own: [], mem: ["Education", "Data Physicalization"]
       },
       {
         name: "Venus Tay", role: "Student Advisor",
@@ -422,8 +402,39 @@ const SECTIONS = [
         own: [], mem: ["Lab"]
       }
     ]},
+    /* Caden, Katherine, Oscar, Ian: in this order, as tiles */
+    { title: "", id: "advisors-more", style: "tile", members: [
+      {
+        name: "Caden Wu", role: "Student Advisor",
+        photo: "https://static.igem.wiki/teams/6072/wiki/members/portraits/caden-wu.webp", workPhoto: "", goofyPhoto: "https://static.igem.wiki/teams/6072/wiki/members/goofy/caden-wu-goofy.webp", solo: true,
+        grade: "Junior", school: "TAS", major: [], subteam: [],
+        bio: "Hi, I'm Caden, and I'm an advisor for GEMS Taiwan. Following a great year as a drylab member from the 2025 team, I decided to return as an advisor to support the team any way possible by sharing my knowledge and experience.",
+        own: [], mem: ["Education"]
+      },
+      {
+        name: "Katherine Chen", role: "Student Advisor",
+        photo: "https://static.igem.wiki/teams/6072/wiki/members/portraits/katherine-chen.webp", workPhoto: "", goofyPhoto: "https://static.igem.wiki/teams/6072/wiki/members/goofy/katherine-chen-goofy.webp", solo: true,
+        grade: "", school: "", major: [], subteam: [],
+        bio: "Hi, I'm Katherine and I'm a rising junior at Fuhsing. I'm passionate about photography and taekwondo.",
+        own: [], mem: ["Education"]
+      },
+      {
+        name: "Oscar Huang", role: "Student Advisor", badge: "outline",
+        photo: "https://static.igem.wiki/teams/6072/wiki/members/portraits/oscar-huang.webp", workPhoto: "https://static.igem.wiki/teams/6072/wiki/members/portraits/oscar-huang.webp", goofyPhoto: "", solo: true,
+        grade: "Sophomore", school: "TAS", major: [], subteam: [],
+        bio: "Hi I am Oscar a Sophomore at TAS and a current advisor for GEMS Taiwan. I was a former drylab member for the 2025 team, and I hope to bring meaningful impact to the team from what I have learned last year. I also hope to continue looking forward to the learning opportunities that iGEM has to offer, whether that's teamwork or technical skills.",
+        own: [], mem: ["Education", "Data Physicalization"]
+      },
+      {
+        name: "Ian Cheng", role: "Student Advisor", badge: "outline",
+        photo: "https://static.igem.wiki/teams/6072/wiki/members/portraits/ian-cheng.webp", workPhoto: "", goofyPhoto: "https://static.igem.wiki/teams/6072/wiki/members/goofy/ian-cheng-goofy.webp", solo: true,
+        grade: "Sophomore", school: "TAS", major: [], subteam: [],
+        bio: "Hi! I'm Ian, and I'm an advisor this year. I'm passionate about ecology and zoology, and I bring that same passion to synthetic biology as well. I hope to support the team through my wet lab knowledge, as well as my artistic ability.",
+        own: [], mem: ["Education"]
+      }
+    ]},
     ],
-    afterword: { text: "We appreciate the contributions of the following members from the 2025 team.", names: "Bruce Tsai, Caden Wu, Elizabeth Wong, Ian Cheng, Katherine Chen, Oscar Huang" }
+    afterword: { text: "We appreciate the contributions of the following members from the 2025 team.", names: "Bruce Tsai, Elizabeth Wong" }
   },
   {
     id: "support-team",

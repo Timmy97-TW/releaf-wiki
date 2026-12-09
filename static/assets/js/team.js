@@ -341,6 +341,47 @@
     return person;
   }
 
+  /* A tile: a smaller seat for a group with `style: "tile"`. A square
+     portrait, the name, the tasks and the whole bio, no frame. It opens the
+     same profile as a card and steps with the rest of the roster. */
+  function buildTile(m) {
+    const card = el("article", "tile");
+    const person = { m: m, id: "member-" + slug(m.name), card: card, tasks: tasksOf(m) };
+    card.id = person.id;
+    card.dataset.labels = person.tasks.join("|");
+
+    const img = el("img", "tile__img");
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.width = 720; img.height = 900;
+    img.src = photo(m);
+    img.alt = "";
+    card.appendChild(img);
+
+    const body = el("div", "tile__body");
+    if (m.role) body.appendChild(el("span", "card__role card__role--" + roleKind(m.role) +
+      (m.badge === "outline" ? " card__role--outline" : "") + " tile__role", m.role));
+    const name = el("h3", "tile__name");
+    const open = el("button", "card__open", m.name);
+    open.type = "button";
+    open.setAttribute("aria-haspopup", "dialog");
+    name.appendChild(open);
+    body.appendChild(name);
+    const tags = SHOW_TASKS ? tagRow(m, "card__tags tile__tags") : null;
+    if (tags) body.appendChild(tags);
+    if (m.bio) body.appendChild(el("p", "tile__bio", parasOf(m).join(" ")));
+    card.appendChild(body);
+
+    open.addEventListener("click", () => openModal(person, true));
+    const ready = () => warm(person);
+    card.addEventListener("pointerenter", ready);
+    card.addEventListener("touchstart", ready, { passive: true });
+    open.addEventListener("focus", ready);
+
+    PEOPLE.push(person);
+    return person;
+  }
+
   /* An unclaimed seat. The frame runs hotter than a lead's so it reads as
      something still to be won rather than something already held. */
   function openSeat() {
@@ -400,10 +441,12 @@
         /* `across: n` on a section in roster.js puts its people in one row of
            n equal cards on a wide screen, instead of the roster's four. The
            Project Leads use it: five leads, one row, margin to margin. */
-        const grid = el("div", "grid" + (sec.across ? " grid--row" : ""));
+        const tiles = g.style === "tile";
+        const grid = el("div", "grid" + (sec.across ? " grid--row" : "") + (tiles ? " grid--tile" : ""));
         if (sec.across) grid.style.setProperty("--across", sec.across);
+        if (g.id) grid.id = g.id;
         shown.forEach((m) => {
-          const p = buildCard(m);
+          const p = tiles ? buildTile(m) : buildCard(m);
           rec.people.push(p);
           grid.appendChild(p.card);
         });
@@ -426,13 +469,21 @@
 
       holder.appendChild(s);
 
+      /* `jumpTo`: the shortcut lands on a group inside the section rather
+         than on its title. The scroll spy still follows the title. */
       const a = el("a", null, sec.title);
-      a.href = "#" + sec.id;
+      a.href = "#" + (sec.jumpTo || sec.id);
+      a.dataset.spy = sec.id;
       const ico = el("i", "jump__icon");
       ico.style.setProperty("--icon", iconURL(sec.id));
       a.insertBefore(ico, a.firstChild);
       /* a section the filter has emptied comes back before the page jumps */
-      a.addEventListener("click", () => { if (s.hidden) setFilter(null); });
+      a.addEventListener("click", (e) => {
+        if (s.hidden) setFilter(null);
+        /* the filter kept the section but hid that group: land on the title */
+        const to = sec.jumpTo && document.getElementById(sec.jumpTo);
+        if (to && to.hidden) { e.preventDefault(); h.scrollIntoView(); }
+      });
       jump.appendChild(a);
       rec.link = a;
       SECS.push(rec);
@@ -601,7 +652,7 @@
     });
     SECS.forEach((s) => {
       const n = s.people.filter((p) => !p.card.hidden).length;
-      s.grids.forEach((g) => { g.hidden = !g.querySelector(".card:not([hidden])"); });
+      s.grids.forEach((g) => { g.hidden = !g.querySelector(".card:not([hidden]), .tile:not([hidden])"); });
       if (s.seats) s.seats.hidden = !!task;
       s.node.hidden = !!task && !n;
       s.link.classList.toggle("is-off", s.node.hidden);
@@ -664,7 +715,7 @@
   function scrollSpy() {
     const jump = document.getElementById("jump-links");
     const links = [...jump.querySelectorAll("a")];
-    const targets = links.map((a) => document.getElementById(a.hash.slice(1)));
+    const targets = links.map((a) => document.getElementById(a.dataset.spy || a.hash.slice(1)));
     let last = -1;
     const mark = () => {
       const nav = document.querySelector(".sitenav__bar");
